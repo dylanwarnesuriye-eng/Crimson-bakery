@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crimson Bakery - Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    
+    header {
+      background: rgb(161, 30, 56);
+      padding: 15px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo img {
+      width: 200px;
+      height: auto;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover { color: #ffdcdc; }
+
+    .search-bar {
+      display: flex;
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .search-bar input {
+      padding: 8px;
+      border: 2px solid #bc1010;
+      border-radius: 4px;
+      font-size: 16px;
+      background-color: #eeb8b7fe;
+    }
+    .search-bar button {
+      padding: 8px 12px;
+      background: rgb(161, 30, 56);
+      border: none;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Slider */
+    .image-slider {
+      max-width: 1000px;
+      margin: 20px auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    .slide-image {
+      display: none;
+    }
+    .slide-image img {
+      width: 100%;
+      height: auto;
+    }
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 12px;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border-radius: 50%;
+    }
+    .next { right: 10px; }
+    .prev { left: 10px; }
+
+    /* Section titles */
+    h1.section-title {
+      text-align: center;
+      margin: 40px 0 10px;
+      color: rgb(161, 30, 56);
+    }
+    p.section-subtitle {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px auto;
+      max-width: 1200px;
+    }
+    .category {
+      background: rgb(161, 30, 56);
+      border-radius: 8px;
+      width: 180px;
+      text-align: center;
+      padding: 10px;
+      transition: 0.3s;
+    }
+    .category img {
+      width: 100%;
+      border-radius: 5px;
+    }
+    .category h3 { color: white; }
+
+    .category:hover {
+      transform: translateY(-5px);
+      background: rgb(134, 10, 35);
+    }
+
+    /* Shop Items */
+    .items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin: 40px auto;
+      max-width: 1200px;
+      padding: 0 20px;
+    }
+    .item {
+      background: rgb(161, 30, 56);
+      border-radius: 8px;
+      text-align: center;
+      padding: 10px;
+      position: relative;
+      transition: 0.3s;
+    }
+    .item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    .item h3 { color: white; margin: 10px 0 5px; }
+    .price { color: white; }
+    .cart-icon {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: white;
+      color: rgb(161,30,56);
+      padding: 6px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    /* About */
+    .about {
+      background: #fff;
+      margin: 40px auto;
+      max-width: 1000px;
+      padding: 20px;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+    .about img {
+      max-width: 400px;
+      border-radius: 8px;
+      flex: 1 1 300px;
+    }
+    .about-text {
+      flex: 2 1 300px;
+    }
+    .about-text h2 {
+      color: rgb(161, 30, 56);
+      margin-bottom: 10px;
+    }
+
+    /* Contact */
+    .contact {
+      background: #fff;
+      margin: 40px auto;
+      max-width: 800px;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .contact h2 { color: rgb(161,30,56); }
+
+    /* Footer */
+    footer {
+      background: rgb(161, 30, 56);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    .social-icons i {
+      margin: 0 5px;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header { flex-direction: column; align-items: flex-start; }
+      .search-bar { width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .logo img { width: 150px; }
+      nav { gap: 10px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo"><img src="logo.jpg" alt="Crimson Bakery Logo"></div>
+    <nav>
+      <a href="LOGIN.HTML">Login</a>
+      <a href="SIGNIN.HTML">Sign in</a>
+      <a href="#about">About Us</a>
+      <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+      <a href="#contact"><i class="fa-solid fa-phone"></i> Contact</a>
+    </nav>
+    <div class="search-bar">
+      <input type="text" placeholder="Search...">
+      <button><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+  </header>
+
+  <!-- Slider -->
+  <div class="image-slider">
+    <div class="slide-image"><img src="choc cake.png"></div>
+    <div class="slide-image"><img src="orangecalke.png"></div>
+    <div class="slide-image"><img src="rice.png"></div>
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  </div>
+
+  <!-- Shop by Category -->
+  <h1 class="section-title">Shop by Category</h1>
+  <p class="section-subtitle">Discover your favorites – from fresh brews to sweet treats.</p>
+  <div class="categories">
+    <div class="category"><img src="type (1).png"><h3>Pastries</h3></div>
+    <div class="category"><img src="type (2).png"><h3>Cakes</h3></div>
+    <div class="category"><img src="type (3).png"><h3>Coffee</h3></div>
+    <div class="category"><img src="type (4).png"><h3>Bread</h3></div>
+    <div class="category"><img src="type (5).png"><h3>Others</h3></div>
+  </div>
+
+  <!-- Shop -->
+  <h1 class="section-title">Shop</h1>
+  <div class="items">
+    <div class="item"><img src="pastrieashop6.png"><h3>Burger</h3><p class="price">Rs 450</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="cakeshop (1).png"><h3>Chocolate Cake</h3><p class="price">Rs 2000</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="coffeshop (1).png"><h3>Espresso</h3><p class="price">Rs 450</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="breadshop (1).png"><h3>Sourdough Bread</h3><p class="price">Rs 450</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+  </div>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <img src="pexels-zvolskiy-2253643.jpg" alt="About Us">
+    <div class="about-text">
+      <h2>About Us</h2>
+      <p>Crimson Bakery, part of the LAUGFS Group in Sri Lanka, has become a beloved name in the country’s baking and confectionery industry... (your long text here).</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>📍 Location: 123 Main Street, Colombo</p>
+    <p>📞 Phone: +94 77 123 4567</p>
+    <p>📧 Email: info@crimsonbakery.com</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="social-icons">
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-twitter"></i>
+    </div>
+    <p>&copy; 2025 Crimson Bakery. All rights reserved.</p>
+  </footer>
+
+<script>
+  let slideIndex = 0;
+  showSlides();
+  function showSlides() {
+    let i;
+    let slides = document.getElementsByClassName("slide-image");
+    for (i = 0; i < slides.length; i++) slides[i].style.display = "none";
+    slideIndex++;
+    if (slideIndex > slides.length) slideIndex = 1;
+    slides[slideIndex-1].style.display = "block";
+    setTimeout(showSlides, 3000);
+  }
+  function plusSlides(n) {
+    slideIndex += n - 1;
+    showSlides();
+  }
+</script>
+
+</body>
+</html>

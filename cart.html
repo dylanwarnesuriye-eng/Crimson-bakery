@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crimson Bakery - Shopping Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css">
+    <style>
+/* --- General Page Structure and Header Styles from HOME.CSS/inline-style --- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+.bar {
+    height: 150px;
+    background-color: rgb(161, 30, 56);
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    border-radius: 5px;
+}
+
+.logo img {
+    width: 300px;
+    height: auto;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.header-links {
+    position: absolute;
+    top: 120px;
+    right: 20px;
+    display: flex;
+    margin-right: 20px;
+    gap: 50px;
+}
+
+.header-links a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.header-links a:hover {
+    color: #410d0c;
+}
+
+.search-bar {
+    position: absolute;
+    top: 160px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.search-bar-box input {
+    padding: 8px;
+    border: 2px solid #bc1010;
+    border-radius: 4px;
+    font-size: 16px;
+    box-shadow: 0 2px 4px rgba(139, 7, 5, 0.2);
+    background-color: #eeb8b7fe;
+    width: 200px;
+}
+
+.search-bar-button button {
+    padding: 8px 12px;
+    background-color: rgb(161, 30, 56);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.search-bar-button button:hover {
+    background-color: #8b0705;
+}
+
+.line-5 {
+    position: absolute;
+    top: 160px;
+    width: 1220px;
+    height: 40px;
+    left: 5px;
+    background-color: rgb(161, 30, 56);
+}
+
+footer {
+    background: rgb(161, 30, 56);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    /* Use relative positioning to follow the content */
+    margin-top: 400px; 
+    width: 100%;
+}
+.footer-links a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-size: 14px;
+}
+.social-icons i {
+    margin: 0 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+.social-icons i:hover { color: #fbbaba; }
+footer p { margin-top: 20px; font-size: 14px; }
+
+
+/* --- Shopping Cart Specific Styles --- */
+
+.cart-page-content {
+    position: relative;
+    top: 250px;
+    width: 80%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 50px;
+}
+
+.cart-page-content h1 {
+    text-align: center;
+    color: rgb(161, 30, 56);
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    font-weight: 900;
+}
+
+/* Cart Container */
+.cart-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Cart Items Section */
+.cart-items {
+    flex: 2;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.item-image img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 20px;
+}
+
+.item-details {
+    flex-grow: 1;
+}
+
+.item-details h3 {
+    margin: 0 0 5px 0;
+    color: #333;
+    font-size: 1.2em;
+}
+
+.item-details p {
+    margin: 0;
+    color: rgb(161, 30, 56);
+    font-weight: bold;
+}
+
+.item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 30px;
+}
+
+.item-quantity-input {
+    width: 40px;
+    padding: 5px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.remove-item-btn {
+    background: transparent;
+    border: none;
+    color: rgb(161, 30, 56);
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: color 0.2s;
+}
+
+.remove-item-btn:hover {
+    color: #8b0705;
+}
+
+/* Cart Summary Section */
+.cart-summary {
+    flex: 1;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.summary-details {
+    margin-bottom: 20px;
+}
+
+.summary-details div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.summary-details .total {
+    font-weight: bold;
+    border-top: 2px solid rgb(161, 30, 56);
+    padding-top: 15px;
+    margin-top: 15px;
+    color: rgb(161, 30, 56);
+    font-size: 1.3em;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: rgb(161, 30, 56);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.checkout-btn:hover {
+    background-color: #8b0705;
+}
+
+/* Empty Cart State */
+.empty-cart {
+    text-align: center;
+    padding: 50px 0;
+    color: #555;
+    font-size: 1.2em;
+}
+.empty-cart a {
+    color: rgb(161, 30, 56);
+    text-decoration: none;
+    font-weight: bold;
+}
+.empty-cart a:hover {
+    text-decoration: underline;
+}
+
+/* Payment Form Styles */
+#payment-form-container {
+    width: 60%;
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+#payment-form-container h2 {
+    color: rgb(161, 30, 56);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* To ensure padding doesn't affect total width */
+}
+
+.payment-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.payment-btn:hover {
+    background-color: #45a049;
+}
+
+/* Confirmation Message Styles */
+.confirmation-message {
+    text-align: center;
+    padding: 40px;
+    background-color: #e8f5e9;
+    border: 2px solid #4CAF50;
+    color: #4CAF50;
+    border-radius: 8px;
+    display: none;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header/Navigation Bar -->
+        <div class="bar">
+            <div class="logo">
+                <a href="HOME.HTML"><img src="logo.jpg" alt="Crimson Bakery Logo"></a>
+            </div>
+        </div>
+        <div class="header-links">
+            <a href="LOGIN.HTML">Login</a>
+            <a href="SIGNIN.HTML">Sign in</a>
+            <a href="HOME.HTML#about">About Us</a>
+            <a href="CART.HTML" style="color: #fbbaba;"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+            <a href="HOME.HTML#contact"><i class="fa-solid fa-phone"></i> Contact Us</a>
+        </div>
+        <div class="search-bar">
+            <div class="search-bar-box">
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="search-bar-button">
+                <button type="search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+        <!-- Separator line -->
+        <div class="line-5"></div>
+    </div>
+
+    <!-- Cart Page Content -->
+    <div class="cart-page-content">
+        <h1>Your Shopping Cart</h1>
+        <div id="cart-content-container">
+            <div class="cart-container">
+                <!-- Cart Items List -->
+                <div class="cart-items" id="cart-items">
+                    <!-- Sample Cart Item 1: Chocolate Delight Cake -->
+                    <div class="cart-item" data-price="5500" data-name="Chocolate Delight Cake">
+                        <div class="item-image">
+                            <img src="cakeshop (1).png" alt="Chocolate Delight Cake">
+                        </div>
+                        <div class="item-details">
+                            <h3>Chocolate Delight Cake</h3>
+                            <p>Price: RS 5500.00</p>
+                        </div>
+                        <div class="item-quantity">
+                            <label for="qty1">Qty:</label>
+                            <input type="number" class="item-quantity-input" id="qty1" value="1" min="1">
+                        </div>
+                        <div class="remove-item">
+                            <button class="remove-item-btn"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Sample Cart Item 2: Strawberry Tart Pastry -->
+                    <div class="cart-item" data-price="2600" data-name="Strawberry Tart Pastry">
+                        <div class="item-image">
+                            <img src="pastriesshop1.png" alt="Strawberry Tart Pastry">
+                        </div>
+                        <div class="item-details">
+                            <h3>Strawberry Tart Pastry</h3>
+                            <p>Price: RS 2600.00</p>
+                        </div>
+                        <div class="item-quantity">
+                            <label for="qty2">Qty:</label>
+                            <input type="number" class="item-quantity-input" id="qty2" value="2" min="1">
+                        </div>
+                        <div class="remove-item">
+                            <button class="remove-item-btn"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Summary / Checkout -->
+                <div class="cart-summary">
+                    <h2>Order Summary</h2>
+                    <div class="summary-details">
+                        <div>
+                            <span>Subtotal (<span id="item-count">0</span> items)</span>
+                            <span id="subtotal">RS 0.00</span>
+                        </div>
+                        <div>
+                            <span>Shipping</span>
+                            <span>RS 500.00</span>
+                        </div>
+                        <div class="total">
+                            <span>Order Total</span>
+                            <span id="total">RS 0.00</span>
+                        </div>
+                    </div>
+                    <button class="checkout-btn">Proceed to Checkout</button>
+                </div>
+            </div>
+
+            <!-- Payment Form - Initially hidden -->
+            <div id="payment-form-container" style="display: none;">
+                <h2>Payment and Delivery Details</h2>
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address" placeholder="Street Address, City, Postal Code" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardNumber">Credit Card Number</label>
+                        <input type="text" id="cardNumber" name="cardNumber" placeholder="xxxx-xxxx-xxxx-xxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expiry">Expiry Date</label>
+                        <input type="text" id="expiry" name="expiry" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvc">CVC</label>
+                        <input type="text" id="cvc" name="cvc" placeholder="CVC" required>
+                    </div>
+                    <button type="submit" class="payment-btn">Confirm Payment</button>
+                </form>
+            </div>
+
+            <!-- Confirmation Message - Initially hidden -->
+            <div id="confirmation-message" class="confirmation-message">
+                <h2>Thank You for Your Order!</h2>
+                <p>Your payment was successful and your order is being processed. We will send you an email confirmation shortly.</p>
+                <p>You can continue shopping by clicking <a href="HOME.HTML">here</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="HOME.HTML#about">About Us</a>
+            <a href="HOME.HTML#contact">Contact</a>
+            <a href="CART.HTML">Cart</a>
+        </div>
+        <div class="social-icons">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-twitter"></i>
+        </div>
+        <p>&copy; 2025 Crimson Bakery. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Cart and Payment Functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const subtotalEl = document.getElementById('subtotal');
+            const totalEl = document.getElementById('total');
+            const itemCountEl = document.getElementById('item-count');
+            const shippingCost = 500;
+            const checkoutBtn = document.querySelector('.checkout-btn');
+            const paymentFormContainer = document.getElementById('payment-form-container');
+            const cartContainer = document.querySelector('.cart-container');
+            const paymentForm = document.getElementById('payment-form');
+            const confirmationMessage = document.getElementById('confirmation-message');
+
+            // This function calculates and updates the cart totals
+            function calculateTotals() {
+                let subtotal = 0;
+                let itemCount = 0;
+                const items = cartItemsContainer.querySelectorAll('.cart-item');
+
+                if (items.length === 0) {
+                    const emptyMessage = document.createElement('div');
+                    emptyMessage.className = 'empty-cart';
+                    emptyMessage.innerHTML = '<p>Your cart is empty. <a href="HOME.HTML">Start shopping now!</a></p>';
+                    cartItemsContainer.innerHTML = '';
+                    cartItemsContainer.appendChild(emptyMessage);
+                } else {
+                    items.forEach(item => {
+                        const price = parseFloat(item.dataset.price);
+                        const quantityInput = item.querySelector('.item-quantity-input');
+                        const quantity = parseInt(quantityInput.value);
+
+                        if (!isNaN(price) && !isNaN(quantity)) {
+                            subtotal += price * quantity;
+                            itemCount += quantity;
+                        }
+                    });
+                }
+
+                const total = subtotal + shippingCost;
+                
+                subtotalEl.textContent = `RS ${subtotal.toFixed(2)}`;
+                totalEl.textContent = `RS ${total.toFixed(2)}`;
+                itemCountEl.textContent = itemCount;
+            }
+
+            // Event listeners for quantity changes and item removal
+            cartItemsContainer.addEventListener('change', (event) => {
+                if (event.target.classList.contains('item-quantity-input')) {
+                    calculateTotals();
+                }
+            });
+
+            cartItemsContainer.addEventListener('click', (event) => {
+                if (event.target.closest('.remove-item-btn')) {
+                    const itemToRemove = event.target.closest('.cart-item');
+                    itemToRemove.remove();
+                    calculateTotals();
+                }
+            });
+
+            // "Proceed to Checkout" button logic
+            checkoutBtn.addEventListener('click', () => {
+                cartContainer.style.display = 'none';
+                paymentFormContainer.style.display = 'block';
+            });
+
+            // Payment form submission logic
+            paymentForm.addEventListener('submit', (event) => {
+                event.preventDefault(); // Prevent the form from actually submitting
+                
+                // Simulate a payment process
+                paymentFormContainer.style.display = 'none';
+                confirmationMessage.style.display = 'block';
+            });
+
+            // Initial calculation on page load
+            calculateTotals();
+        });
+    </script>
+</body>
+</html>

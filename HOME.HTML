@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crimson Bakery - Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="HOME.CSS">
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+}
+
+
+.bar {
+  height: 150px;
+  background-color: rgb(161, 30, 56);
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  border-radius: 5px;
+}
+
+.logo img {
+  width: 300px;
+  height: auto;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.header-links {
+  position: absolute;
+  top: 120px;
+  right: 20px;
+  display: flex;
+  margin-right: 20px;
+  gap: 50px;
+}
+
+.header-links a {
+  color: rgb(255, 255, 255);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.header-links a:hover {
+  color: #410d0c;
+}
+
+.search-bar {
+  position: absolute;
+  top: 160px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.search-bar-box input {
+  padding: 8px;
+  border: 2px solid #bc1010;
+  border-radius: 4px;
+  font-size: 16px;
+  box-shadow: 0 2px 4px rgba(139, 7, 5, 0.2);
+  background-color: #eeb8b7fe;
+  width: 200px;
+}
+
+.search-bar-button button {
+  padding: 8px 12px;
+  background-color: rgb(161, 30, 56);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.search-bar-button button:hover {
+  background-color: #8b0705;
+}
+
+/* Slider */
+.image-slider {
+  position: relative;
+  top: 210px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1000px;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.slide-image {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.slide-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  padding: 16px;
+  margin-top: -22px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Page separators */
+.line-2, .line-6 {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background-color: rgb(161, 30, 56);
+}
+
+.line-2 { top: 750px; }
+.line-3, .line-4 {
+  position: absolute;
+  top: 210px;
+  width: 235px;
+  height: 500px;
+  background-color: rgb(161, 30, 56);
+}
+.line-3 { left: 5px; }
+.line-4 { right: 5px; }
+.line-5 {
+  position: absolute;
+  top: 160px;
+  width: 1220px;
+  height: 40px;
+  left: 5px;
+  background-color: rgb(161, 30, 56);
+}
+.line-6 { top: 1260px; }
+
+/* Sections */
+.shop-by-category {
+  color:  rgb(161, 30, 56);
+  position: absolute;
+  top: 770px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 1000;
+  font-size: x-large;
+}
+
+.shop-by-category1 {
+  color: rgb(161, 30, 56);
+  position: absolute;
+  top: 840px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: bolder;
+  font-size: 20px;
+}
+
+.categories,.items, .items1, .items2, .items3, .items4 {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+
+.categories {
+  position: absolute;
+  top: 950px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+}
+
+.category, .item {
+  background-color: rgb(161, 30, 56);
+  width: 200px;
+  height: 250px;
+  padding: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.category img, .item img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.category h3, .item h3 {
+  color: white;
+  margin: 10px 0 0;
+ 
+
+
+}
+.categories a {
+  text-decoration: none;
+  color: black;
+}
+
+
+.shop {
+  color: rgb(161, 30, 56);
+  position: absolute;
+  top: 1800px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 1000;
+  font-size: xx-large;
+}
+
+.items {
+  position: absolute;
+  top: 2000px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+}
+.items1 {
+  position: absolute;
+  top: 2300px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+}
+.items2 {
+  position: absolute;
+  top: 2600px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+}
+.items3 {
+  position: absolute;
+  top: 2900px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+}
+.items4 {
+  position: absolute;
+  top: 3200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+
+}
+
+
+/* About Us */
+.about {
+  position: absolute;
+  top: 4200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  background: #fff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.about h1 { 
+  color: rgb(161, 30, 56); 
+  margin-bottom: 20px;
+  font-weight: bolder;
+  position: absolute;
+  font-size: xx-large;
+   top: 80px;  
+   right:300px;
+ }
+ .about p {
+    font-size: 18px;
+    line-height: 1.6;
+    width: 600px;
+    color: #333;
+    margin-top: 100px;
+    text-align: justify; 
+    position: absolute;
+    top: 80px;  
+    right: 50px;
+  }
+  .about img {
+    width: 500px;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+  }
+
+
+/* Contact */
+.contact {
+  position: absolute;
+  top: 5100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  background: #fff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.contact h1 { color: rgb(161, 30, 56); margin-bottom: 20px; }
+
+/* Footer */
+footer {
+  background: rgb(161, 30, 56);
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+  position: absolute;
+  top: 5400px;
+  width: 100%;
+}
+.footer-links a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-size: 14px;
+}
+.social-icons i {
+  margin: 0 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+.long-image1 img {
+  position: absolute;
+  top: 1300px;
+  left: 30px;
+  width: 1450px;
+  height: auto;
+ 
+  
+}
+.long-image2 img {
+  position: absolute;
+  top: 3700px;
+  left: 30px;
+  width: 1450px;
+  height: auto;
+}
+
+.social-icons i:hover { color: #fbbaba; }
+footer p { margin-top: 20px; font-size: 14px; }
+
+ 
+  
+  
+.category:hover, .item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgb(119, 7, 7);
+  transition: 0.3s;
+  cursor: pointer;
+  background-color: rgb(134, 10, 35);
+
+}
+html {
+  scroll-behavior: smooth;
+}
+.item {
+  position: relative; /* so cart icon can be positioned inside */
+}
+
+.item .cart-icon {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: white;
+  color: rgb(161, 30, 56);
+  padding: 8px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.item .cart-icon:hover {
+  background: rgb(161, 30, 56);
+  color: white;
+}
+.item .price {
+  color: white;
+  font-size: 16px;
+  margin-top: 5px;
+}
+
+
+
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="bar">
+      <div class="logo">
+        <img src="logo.jpg" alt="Crimson Bakery Logo">
+      </div>
+    </div>
+    <div class="header-links">
+      <a href="LOGIN.HTML">Login</a>
+      <a href="SIGNIN.HTML">Sign in</a>
+      <a href="#about">About Us</a>
+      <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+      <a href="#contact"><i class="fa-solid fa-phone"></i> Contact Us</a>
+    </div>
+    <div class="search-bar">
+      <div class="search-bar-box">
+        <input type="text" placeholder="Search...">
+      </div>
+      <div class="search-bar-button">
+        <button type="search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slider -->
+  <div class="image-slider">
+    <div class="slide-image fade"><img src="choc cake.png" alt="Chocolate Cake"></div>
+    <div class="slide-image fade"><img src="orangecalke.png" alt="Croissants"></div>
+    <div class="slide-image fade"><img src="rice.png" alt="Pastries"></div>
+    <div class="slide-image fade"><img src="pizza.png" alt="Bread Loaf"></div>
+    <div class="slide-image fade"><img src="stawberrycake.png" alt="Coffee and Pastry"></div>
+    <div class="slide-image fade"><img src="buns.png" alt="Coffee and Pastry"></div>
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  </div>
+
+  <div class="line-2"></div>
+  <div class="line-3"></div>
+  <div class="line-4"></div>
+  <div class="line-5"></div>
+  
+  <!-- Shop by category -->
+  <div class="shop-by-category"><h1>Shop by Category</h1></div>
+  <div class="shop-by-category1"><p>Discover your favorites – from fresh brews to sweet treats.</p></div>
+  
+  <div class="categories">
+    <a href="#items"><div class="category"><img src="type (1).png" alt="Pastries"><h3>Pastries</h3></div></a>
+    <a href="#items1"><div class="category"><img src="type (2).png" alt="Cakes"><h3>Cakes</h3></div></a>
+    <a href="#items2"><div class="category"><img src="type (3).png" alt="Coffee"><h3>Coffee</h3></div></a>
+    <a href="#items3"><div class="category"><img src="type (4).png" alt="Bread"><h3>Bread</h3></div></a>
+    <a href="#items4"><div class="category"><img src="type (5).png" alt="Others"><h3>Others</h3></div></a>
+
+  </div>
+  
+  <div class="line-6"></div>
+
+  <!-- Shop -->
+  <div class="shop"><h1>Shop</h1></div>
+  <div class="items" id="items">
+    <div class="item"><img src="pastrieashop6.png" alt="Burger"><h3>Burger</h3><p class="price">Rs 450</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="hotdogdshop.png" alt="Hotdog"><h3>Hotdog</h3><p class="price">Rs 300</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="pastriiesshop6.png" alt="Chicken-Pie"><h3>Chicken-Pie</h3><p class="price">Rs 500</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="pastriesshop1.png" alt="Submarine"><h3>Submarine</h3><p class="price">Rs 600</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="pastriesshop5.png" alt="Chicken-Rolls"><h3>Chicken-Rolls</h3><p class="price">Rs 550</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="pastriessshop.png" alt="Chees Bun"><h3>Chees Bun</h3><p class="price">Rs 250</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+  </div>
+  <div class="items1" id="items1">
+    <div class="item"><img src="cakeshop (1).png" alt="Chocolate Cake"><h3>Chocolate Cake</h3><p class="price">Rs 2000</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="cakeshop (2).png" alt="Pinapple Cake"><h3>Pinapple Cake</h3><p class="price">Rs 2200</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="cakeshop (3).png" alt="Orange Cake"><h3>Orange Cake</h3><p class="price">Rs 2400</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="cakeshop (4).png" alt="Strawberry Cake"><h3>Strawberry Cake</h3><p class="price">Rs 2600</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="cakeshop (5).png" alt="Cherry Cake"><h3>Cherry Cake</h3><p class="price">Rs 2500</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="cakeshop (6).png" alt="Mango Cake"><h3>Mango Cake</h3><p class="price">Rs 2500</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+  </div>
+  <div class="items4" id="items4">
+    <div class="item"><img src="others.png" alt="Mojito"><h3>Mojito</h3><p class="price">Rs 450</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="others1.png" alt="Nescafe"><h3>Nescafe</h3><p class="price">Rs 300</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="others2.png" alt="Lava Cake"><h3>Lava Cake</h3><p class="price">Rs 500</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="others3.png" alt="Macaron"><h3>Macaron</h3><p class="price">Rs 600</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="others5.png" alt="Muffin"><h3>Muffin</h3><p class="price">Rs 550</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="others6.png" alt="Donut"><h3>Donut</h3><p class="price">Rs 250</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+  </div>
+  <div class="items2" id="items2">
+    <div class="item"><img src="coffeshop (1).png" alt="Espresso"><h3>Espresso</h3><p class="price">Rs 450</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="coffeshop (2).png" alt="Americano"><h3>Americano</h3><p class="price">Rs 400</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="coffeshop (3).png" alt="Latte"><h3>Latte (Caffè Latte)</h3><p class="price">Rs 500</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="coffeshop (4).png" alt="Cappuccino"><h3>Cappuccino</h3><p class="price">Rs 600</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="coffeshop (5).png" alt="Mocha"><h3>Mocha (Caffè Mocha)</h3><p class="price">Rs 700</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="coffeshop (6).png" alt="Flat White"><h3>Flat White</h3><p class="price">Rs 800</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+  </div>
+  <div class="items3" id="items3">
+    <div class="item"><img src="breadshop (1).png" alt="Sourdough Bread"><h3>Sourdough Bread</h3><p class="price">Rs 450</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="breadshop.png" alt="Sandwich"><h3>Sandwich</h3><p class="price">Rs 500</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="breadshop (3).png" alt="Baguette"><h3>Baguette</h3><p class="price">Rs 600</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="breadshop (2).png" alt="Ciabatta"><h3>Ciabatta</h3><p class="price">Rs 700</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="breadshop (4).png" alt="Garlic Bread"><h3>Garlic Bread</h3><p class="price">Rs 800</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+    <div class="item"><img src="breadshop (5).png" alt="Whole Wheat Loaf"><h3>Whole Wheat Loaf</h3><p class="price">Rs 900</p><span class="cart-icon"><i class="fa-solid fa-cart-plus"></i></span></div>
+  </div>
+  
+
+
+
+
+  <!-- About Us -->
+  <section id="about" class="about">
+    <img src="pexels-zvolskiy-2253643.jpg" alt="About Us">
+    <h1>About Us</h1>
+    <p> Crimson Bakery, part of the LAUGFS Group in Sri Lanka, has become a beloved name in the country’s baking and confectionery industry. From its early beginnings, the bakery has focused on bringing people together through the joy of freshly baked goods prepared with passion and care. Today, Crimson is more than just a bakery – it is a destination where tradition blends seamlessly with innovation to create flavors that customers love and trust.
+The bakery offers an impressive variety of products including breads, buns, pastries, sandwiches, cakes, and beverages, all made using the finest ingredients and perfected recipes. Each item reflects a commitment to freshness, quality, and taste, making Crimson a favorite choice for daily indulgence as well as special occasions. Whether it’s a quick bite, a family gathering, or a festive celebration, customers know they can rely on Crimson for delicious, comforting treats.
+Beyond its retail outlets, including the well-known branch in Battaramulla, Crimson also provides catering and custom cake services for weddings, birthdays, and corporate events. With its dedication to excellence and a vision to continually innovate, Crimson Bakery stands as a true symbol of Sri Lankan hospitality and flavor.</p>
+  </section>
+
+  <!-- Contact Us -->
+  <section id="contact" class="contact">
+    <h1>Contact Us</h1>
+    <p>📍 Location: 123 Main Street, Colombo</p>
+    <p>📞 Phone: +94 77 123 4567</p>
+    <p>📧 Email: info@crimsonbakery.com</p>
+  </section>
+
+  <div class="long-image1"> <img src="long cake.jpg" > </div>
+<div class="long-image2"> <img src="Cakeslong.jpg" > </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+      <a href="CART.HTML">Cart</a>
+    </div>
+    <div class="social-icons">
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-twitter"></i>
+    </div>
+    <p>&copy; 2025 Crimson Bakery. All rights reserved.</p>
+  </footer>
+
+<script>
+  let slideIndex = 1;
+  showSlides(slideIndex);
+  function plusSlides(n) { showSlides(slideIndex += n); }
+  function currentSlide(n) { showSlides(slideIndex = n); }
+  function showSlides(n) {
+    let i;
+    let slides = document.getElementsByClassName("slide-image");
+    if (n > slides.length) { slideIndex = 1; }
+    if (n < 1) { slideIndex = slides.length; }
+    for (i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";
+    }
+    slides[slideIndex - 1].style.display = "block";
+  }
+  let autoSlideIndex = 0;
+  carousel();
+  function carousel() {
+    let i;
+    let slides = document.getElementsByClassName("slide-image");
+    for (i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";
+    }
+    autoSlideIndex++;
+    if (autoSlideIndex > slides.length) { autoSlideIndex = 1; }
+    slides[autoSlideIndex - 1].style.display = "block";
+    setTimeout(carousel, 3000);
+  }
+</script>
+</body>
+</html>
